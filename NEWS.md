@@ -6,6 +6,11 @@
 
 * PVGIS timestamps are now floored to the start of the hour instead of rounded to the nearest hour.
 
+### `EnergyModelsInputs` extension
+
+* Added the extension `EMInpExt` for reading all nodes and `ResourceBio` from input files of `EnergyModelsInputs` and writing them (requires `EnergyModelsInputs` v0.9).
+* Users who created their own methods for reading or writing types of `EnergyModelsLanguageInterfaces` should check them, as they overwrite the methods of the extension.
+
 ## Version 0.1.0 (2026-06-05)
 
 ### Extended WindFarmParameters
