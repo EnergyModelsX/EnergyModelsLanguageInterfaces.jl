@@ -10,6 +10,7 @@
 
 * Added the extension `EMInpExt` for reading all nodes and `ResourceBio` from input files of `EnergyModelsInputs` and writing them (requires `EnergyModelsInputs` v0.9).
 * Users who created their own methods for reading or writing types of `EnergyModelsLanguageInterfaces` should check them, as they overwrite the methods of the extension.
+* New field `sampling` for creating `PV`, `WindPower`, `CSPandPV`, `MultipleBuildingTypes`, and `BioCHP` through their sampling constructors, with the sampling parameters as fields prefixed by `sampling_`.
 
 ## Version 0.1.0 (2026-06-05)
 
