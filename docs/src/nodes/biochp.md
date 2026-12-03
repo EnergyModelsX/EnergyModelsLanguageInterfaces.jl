@@ -64,6 +64,8 @@ It uses the standard `NetworkNode` functions from `EnergyModelsBase`.
     The provided constructor assigns `data = [EmissionsEnergy()]` by default.
     This means the node includes energy-based emission accounting unless overwritten by explicitly constructing `BioCHP` with a custom `data` vector.
 
+The fields in input files are described in the Section *[`BioCHP`](@ref how_to-inp-BioCHP)* of the page on input files.
+
 ## [Mathematical description](@id nodes-BioCHP-math)
 
 In the following mathematical equations, we use the names for variables and functions used in the model.

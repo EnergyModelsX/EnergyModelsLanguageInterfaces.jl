@@ -3,6 +3,7 @@ using DocumenterInterLinks
 using EnergyModelsBase
 using EnergyModelsRenewableProducers
 using EnergyModelsHeat
+using EnergyModelsInputs
 using EnergyModelsLanguageInterfaces
 using TimeStruct
 using Dates
@@ -23,6 +24,7 @@ links = InterLinks(
     "TimeStruct" => "https://sintefore.github.io/TimeStruct.jl/stable/",
     "EnergyModelsBase" => "https://energymodelsx.github.io/EnergyModelsBase.jl/stable/",
     "EnergyModelsRenewableProducers" => "https://energymodelsx.github.io/EnergyModelsRenewableProducers.jl/stable/",
+    "EnergyModelsInputs" => "https://energymodelsx.github.io/EnergyModelsInputs.jl/stable/",
 )
 
 makedocs(
@@ -30,10 +32,10 @@ makedocs(
     format = Documenter.HTML(;
         prettyurls = get(ENV, "CI", "false") == "true",
         edit_link = "main",
-        assets = String[],
+        assets = ["assets/custom.css"],
         ansicolor = true,
     ),
-    modules = [EnergyModelsLanguageInterfaces],
+    modules = [EnergyModelsLanguageInterfaces, Base.get_extension(EMLI, :EMInpExt)],
     pages = [
         "Home" => "index.md",
         "Manual" => Any[
@@ -50,7 +52,11 @@ makedocs(
         "Resources" => Any["ResourceBio"=>"resources/resourcebio.md"],
         "Utility functions" => Any["Reference"=>"util-fun/reference.md"],
         "How-to" =>
-            Any["Contribute"=>"how-to/contribute.md", "Utilize"=>"how-to/utilize.md"],
+            Any[
+                "Contribute"=>"how-to/contribute.md",
+                "Utilize"=>"how-to/utilize.md",
+                "Use input files"=>"how-to/use_input_files.md",
+            ],
         "Examples" => Any["Sampling"=>"examples/sampling.md"],
         "Library" => Any[
             "Public"=>"library/public.md",
@@ -59,6 +65,7 @@ makedocs(
                 "library/internals/methods-EMLI.md",
                 "library/internals/methods-EMB.md",
                 "library/internals/methods-EMR.md",
+                "library/internals/reference-EMInpExt.md",
             ],
         ],
     ],
