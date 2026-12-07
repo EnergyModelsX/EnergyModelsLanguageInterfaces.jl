@@ -111,6 +111,18 @@ function sanitize_filename_hint(filename_hint::String)
 end
 
 """
+    PVGIS_CACHE_VERSION
+
+Version of the PVGIS cache files written by [`pvgis_profile`](@ref). It is part of the cache
+file name and is increased whenever the content of the cached data changes, so that
+outdated caches are not reused.
+
+- Version 2 (EnergyModelsLanguageInterfaces 0.2.0): timestamps are floored to the start of
+  the hour instead of rounded to the nearest hour.
+"""
+const PVGIS_CACHE_VERSION = 2
+
+"""
     pvgis_profile(time_start::DateTime, params::PVParameters;
         peakpower::Real=1.0,
         data_path::String = "pvgis_cache",
@@ -137,7 +149,9 @@ see [`get_pvgis_data`](@ref) for details.
 - **`data_path::String="pvgis_cache"`**: Directory where the cached CSV file will be
   stored.
 - **`filename_hint::String=""`**: Optional string to include in the cache file name for
-  identification.
+  identification. Cache files are named
+  `pvgis_v<PVGIS_CACHE_VERSION>_<yyyymmdd>_<no_weather_years><filename_hint>.csv`.
+  Caches written with another cache version are not reused.
 - **`normalize::Bool=true`**: Whether to normalize the power output by the peak power
   (i.e., return values between 0 and 1).
 - **`no_weather_years::Int=1`**: Number of years of weather data to fetch.
@@ -145,7 +159,8 @@ see [`get_pvgis_data`](@ref) for details.
 
 # Returns
 A `DataFrame` containing the following columns:
-- **`:time_utc`**: Timestamps in UTC, rounded to the nearest hour.
+- **`:time_utc`**: Timestamps in UTC, floored to the start of the hour that each value
+  represents (see [`parse_pvgis_time`](@ref)).
 - **`:pv`**: PV power output in kilowatts (kW), normalized if requested.
 """
 function pvgis_profile(time_start::DateTime, params::PVParameters;
@@ -174,7 +189,8 @@ function pvgis_profile(time_start::DateTime, params::PVParameters;
 
     csv_path = joinpath(
         data_path,
-        "pvgis_$(Dates.format(time_start, "yyyymmdd"))_$(no_weather_years)$(filehint).csv",
+        "pvgis_v$(PVGIS_CACHE_VERSION)_$(Dates.format(time_start, "yyyymmdd"))_" *
+        "$(no_weather_years)$(filehint).csv",
     )
 
     if isfile(csv_path) && filesize(csv_path) > 0
@@ -201,6 +217,27 @@ function pvgis_profile(time_start::DateTime, params::PVParameters;
         return df
     end
 end
+
+"""
+    parse_pvgis_time(v::AbstractString)
+
+Parse a PVGIS hourly timestamp (`"yyyymmdd:HHMM"`, UTC) and return the start of the hour
+it belongs to.
+
+The minute offset of PVGIS timestamps depends on the radiation database:
+- Satellite databases (PVGIS-SARAH) provide instantaneous values at the time of the
+  satellite image, a few minutes past the hour (e.g., `HH:10`).
+- Reanalysis databases (PVGIS-ERA5, the default at high latitudes without satellite
+  coverage) provide averages over the hour, stamped at its centre (`HH:30`).
+
+Flooring maps every value to the hour `[HH:00, HH+1:00)` that it represents. Rounding to
+the nearest hour would round `HH:30` up and shift ERA5-based series one hour late.
+
+See the PVGIS user manual, section 9.3:
+https://joint-research-centre.ec.europa.eu/photovoltaic-geographical-information-system-pvgis/getting-started-pvgis/pvgis-user-manual_en
+"""
+parse_pvgis_time(v::AbstractString) =
+    floor(DateTime(v, dateformat"yyyymmdd:HHMM"), Dates.Hour)
 
 """
     get_pvgis_data(start_year::Int64, end_year::Int64, params::PVParameters, peakpower::Real, normalize::Bool)
@@ -230,8 +267,9 @@ kilowatts (kW) for better readability.
 
 # Caching
 The results are cached locally in a CSV file to avoid redundant API calls. The cache
-file is stored in the specified `data_path` directory, and its name includes the date,
-number of years, and an optional `filename_hint`.
+file is stored in the specified `data_path` directory, and its name includes the cache
+version (`PVGIS_CACHE_VERSION`), the date, number of years, and an optional
+`filename_hint`.
 
 !!! note
     The PVGIS API documentation is available at:
@@ -314,7 +352,7 @@ function get_pvgis_data(
         d = Dict{Symbol,Any}()
         for (k, v) ∈ rec
             if k == "time"
-                d[:time] = round(DateTime(v, dateformat"yyyymmdd:HHMM"), Dates.Hour)
+                d[:time] = parse_pvgis_time(v)
             elseif k == "P"
                 d[:P] = v / 1000  # Convert power from W to kW
                 if normalize
