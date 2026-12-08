@@ -17,6 +17,8 @@ EMLI.bio_type
 EMLI.electricity_resource
 EMLI.pvgis_profile
 EMLI.get_pvgis_data
+EMLI.parse_pvgis_time
+EMLI.PVGIS_CACHE_VERSION
 EMLI.get_met_data
 EMLI.heat_demand_profile
 EMLI.to_pandas_series

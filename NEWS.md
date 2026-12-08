@@ -1,5 +1,11 @@
 # Release notes
 
+## Unversioned (2026-12-07)
+
+### Breaking: PVGIS timestamps floored to the start of the hour
+
+* PVGIS timestamps are now floored to the start of the hour instead of rounded to the nearest hour.
+
 ## Version 0.1.0 (2026-06-05)
 
 ### Extended WindFarmParameters
