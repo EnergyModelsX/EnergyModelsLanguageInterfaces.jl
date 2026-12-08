@@ -1,6 +1,6 @@
 name = "EnergyModelsLanguageInterfaces"
 uuid = "672bb132-9406-42d0-9ef4-9203b0a61e9a"
-version = "0.2.0"
+version = "0.1.0"
 authors = ["Jon Vegard Venås <JonVegard.Venas@sintef.no>", "Julian Straus <Julian.Straus@sintef.no>"]
 
 [deps]
