@@ -1,16 +1,16 @@
 # Release notes
 
-## Unversioned (2026-12-07)
-
-### Breaking: PVGIS timestamps floored to the start of the hour
-
-* PVGIS timestamps are now floored to the start of the hour instead of rounded to the nearest hour.
+## Version 0.1.1 (2026-12-13)
 
 ### `EnergyModelsInputs` extension
 
 * Added the extension `EMInpExt` for reading all nodes and `ResourceBio` from input files of `EnergyModelsInputs` and writing them (requires `EnergyModelsInputs` v0.9).
 * Users who created their own methods for reading or writing types of `EnergyModelsLanguageInterfaces` should check them, as they overwrite the methods of the extension.
 * New field `sampling` for creating `PV`, `WindPower`, `CSPandPV`, `MultipleBuildingTypes`, and `BioCHP` through their sampling constructors, with the sampling parameters as fields prefixed by `sampling_`.
+
+### Bug fixes
+
+* Fixed the timestamps of PVGIS data, which are floored to the start of the hour instead of rounded to the nearest hour; cached files of earlier versions are not reused.
 
 ## Version 0.1.0 (2026-06-05)
 
