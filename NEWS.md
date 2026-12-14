@@ -1,6 +1,6 @@
 # Release notes
 
-## Unversioned
+## Version 0.1.1 (2026-12-14)
 
 ### Minor updates
 
