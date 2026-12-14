@@ -2,6 +2,10 @@
 
 ## Unversioned
 
+### Minor updates
+
+* `WindPower` and `PV` use the default checks of `AbstractNonDisRES` of `EnergyModelsRenewableProducers` instead of an own `check_node` method; a profile outside of the range [0, 1] is no longer logged twice.
+
 ### `EnergyModelsInputs` extension
 
 * Added the extension `EMInpExt` for reading all nodes and `ResourceBio` from input files of `EnergyModelsInputs` and writing them (requires `EnergyModelsInputs` v0.9).
