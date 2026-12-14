@@ -117,7 +117,7 @@ Version of the PVGIS cache files written by [`pvgis_profile`](@ref). It is part 
 file name and is increased whenever the content of the cached data changes, so that
 outdated caches are not reused.
 
-- Version 2 (EnergyModelsLanguageInterfaces 0.2.0): timestamps are floored to the start of
+- Version 2 (EnergyModelsLanguageInterfaces 0.1.1): timestamps are floored to the start of
   the hour instead of rounded to the nearest hour.
 """
 const PVGIS_CACHE_VERSION = 2

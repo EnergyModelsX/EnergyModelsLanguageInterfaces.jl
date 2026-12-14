@@ -19,19 +19,22 @@ TimeStruct = "f9ed5ce0-9f41-4eaa-96da-f38ab8df101c"
 YAML = "ddb6d928-2868-570f-bddf-ab3f9cf99eb6"
 
 [weakdeps]
+EnergyModelsInputs = "f190300a-855a-48ab-be64-39eb4dc6a2a2"
 EnergyModelsInvestments = "fca3f8eb-b383-437d-8e7b-aac76bb2004f"
 
 [extensions]
 EMIExt = "EnergyModelsInvestments"
+EMInpExt = "EnergyModelsInputs"
 
 [compat]
 CSV = "0.10.16"
 DataFrames = "1.8.1"
 Dates = "1.10"
 EnergyModelsBase = "0.10"
-EnergyModelsHeat = "0.2"
+EnergyModelsHeat = "0.2.3"
+EnergyModelsInputs = "0.9"
 EnergyModelsInvestments = "0.9"
-EnergyModelsRenewableProducers = "0.7"
+EnergyModelsRenewableProducers = "0.7.4"
 HTTP = "2"
 JSON = "1.5.0"
 JuMP = "1.23"

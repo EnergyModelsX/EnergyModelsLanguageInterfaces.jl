@@ -64,6 +64,8 @@ Additional keyword arguments for the constructor:
 
 The constructor will automatically retrieve and cache the PV production profile for the specified location and configuration, and use it as the node's operational profile.
 
+The fields in input files are described in the Section *[`PV` and `WindPower`](@ref how_to-inp-PV)* of the page on input files.
+
 ## [Mathematical description](@id nodes-PV-math)
 
 In the following mathematical equations, we use the name for variables and functions used in the model.

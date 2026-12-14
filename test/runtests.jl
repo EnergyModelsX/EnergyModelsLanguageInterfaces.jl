@@ -5,6 +5,7 @@ using EnergyModelsBase
 using EnergyModelsRenewableProducers
 using EnergyModelsInvestments
 using EnergyModelsHeat
+using EnergyModelsInputs
 using Dates
 using JSON
 using HiGHS
@@ -13,6 +14,7 @@ using DataFrames
 
 const EMLI = EnergyModelsLanguageInterfaces
 const EMB = EnergyModelsBase
+const EMInp = EnergyModelsInputs
 const EMRP = EnergyModelsRenewableProducers
 const TS = TimeStruct
 const RUN_INTEGRATION = get(ENV, "EMLI_RUN_INTEGRATION_TESTS", "false") == "true"
@@ -37,6 +39,9 @@ include(joinpath(testdir, "utils.jl"))
 
     # Test utils
     include(joinpath(testdir, "test_utils.jl"))
+
+    # Test input processing
+    include(joinpath(testdir, "test_input_processing.jl"))
 
     if RUN_INTEGRATION
         @testset "External models" begin

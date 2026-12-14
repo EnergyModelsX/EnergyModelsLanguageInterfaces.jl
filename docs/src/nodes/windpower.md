@@ -49,6 +49,8 @@ The standard fields (of a [`AbstractNonDisRES`](@extref EnergyModelsRenewablePro
 
 [`WindPower`](@ref) adds no additional fields to that of [`AbstractNonDisRES`](@extref EnergyModelsRenewableProducers.AbstractNonDisRES).
 
+The fields in input files are described in the Section *[`PV` and `WindPower`](@ref how_to-inp-PV)* of the page on input files.
+
 ## [Mathematical description](@id nodes-WindPower-math)
 
 In the following mathematical equations, we use the name for variables and functions used in the model.

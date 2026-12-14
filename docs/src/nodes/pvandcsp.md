@@ -55,6 +55,8 @@ Standard fields (of an [`AbstractNonDisRES`](@extref EnergyModelsRenewableProduc
   It is important to note that you can only use `FixedProfile` or `StrategicProfile` for the fixed OPEX, but not `RepresentativeProfile` or `OperationalProfile`.
   In addition, all values have to be non-negative.
 
+The fields in input files are described in the Section *[`CSPandPV`](@ref how_to-inp-CSPandPV)* of the page on input files.
+
 ## [Mathematical description](@id nodes-CSPandPV-math)
 
 In the following mathematical equations, we use the name for variables and functions used in the model.

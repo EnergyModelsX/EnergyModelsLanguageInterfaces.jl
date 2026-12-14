@@ -68,6 +68,8 @@ Standard fields of [AbstractBuildings](@ref EMLI.AbstractBuildings) nodes are gi
   These penalties are added to the variable operating expenses.
   All values have to be non-negative.
 
+The fields in input files are described in the Section *[`Building` and `MultipleBuildingTypes`](@ref how_to-inp-buildings)* of the page on input files.
+
 ## [Mathematical description](@id nodes-AbstractBuildings-math)
 
 In the following mathematical equations, we use the name for variables and functions used in the model.

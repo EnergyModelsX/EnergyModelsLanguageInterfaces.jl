@@ -28,3 +28,5 @@ with additional fields describing biomass-specific properties.
 - **`co2_int::T`** :\
     CO₂ intensity of the biomass resource (with `T <: Real`), *e.g.*, in t/MWh.
     This value can be used by emissions-accounting extensions when biomass is converted or consumed.
+
+The fields in input files are described in the Section *[`ResourceBio`](@ref how_to-inp-ResourceBio)* of the page on input files.
