@@ -22,14 +22,6 @@ In addition, they provide a user with an overview regarding potential adjustment
 > It may contain incorrect implementations with respect to the calculation of the variable OPEX.
 > We hence recommendto not use this node in its current stage.
 
-> [!WARNING]
-> The package is not yet registered.
-> It is hence necessary to first clone the package and manually add the package to the example environment through:
->
-> ```julia
-> ] dev ..
-> ```
-
 ## Cite
 
 If you find `EnergyModelsLanguageInterfaces` useful in your work, we kindly request that you cite the following [publication](https://doi.org/10.21105/joss.06619):

@@ -1,6 +1,10 @@
 # Release notes
 
-## Unversioned
+## Version 0.1.1 (2026-12-14)
+
+### Minor updates
+
+* `WindPower` and `PV` use the default checks of `AbstractNonDisRES` of `EnergyModelsRenewableProducers` instead of an own `check_node` method; a profile outside of the range [0, 1] is no longer logged twice.
 
 ### `EnergyModelsInputs` extension
 
